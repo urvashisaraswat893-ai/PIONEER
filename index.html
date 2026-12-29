@@ -1,0 +1,40 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PIONEER: P vs NP research workbench</title><link rel="stylesheet" href="style.css"></head><body>
+<header><b>PIONEER</b><span>P vs NP is open. Nothing here resolves it.</span></header>
+<nav id="nav"></nav>
+<main>
+<section id="dashboard" data-t="Dashboard">
+<h2>Research dashboard</h2><p>Experiments on exact exponential and pseudo-polynomial algorithms. SAT is NP-complete (Cook 1971; Levin 1973), and so is Subset Sum (Karp 1972). A polynomial algorithm for either, with proof, would give P = NP.</p>
+<p class="muted">Known barriers to proof techniques: relativization (Baker, Gill, Solovay 1975), natural proofs (Razborov, Rudich 1997), algebrization (Aaronson, Wigderson 2009).</p>
+<label>Research notes<textarea id="notes" rows="5"></textarea></label>
+<h3>Algorithm statistics</h3><div id="stats" class="scroll"></div>
+<h3>Experiment history</h3><div id="history" class="scroll"></div><button id="clearH">Clear history</button></section>
+
+<section id="sat" data-t="SAT"><h2>SAT laboratory</h2><p class="muted">DPLL is exact and exponential in the worst case.</p>
+<label>DIMACS CNF<textarea id="cnf" rows="8">c sample: satisfiable
+p cnf 3 4
+1 2 0
+-1 3 0
+-2 -3 0
+1 3 0</textarea></label>
+<label>Open a .cnf file<input type="file" id="cnfFile" accept=".cnf,.txt"></label>
+<label>Branching heuristic<select id="heur"><option value="occur">Most occurrences</option><option value="jw">Jeroslow–Wang</option><option value="first">First variable</option></select></label>
+<button id="solveSat">Solve</button><button id="unsat">Load UNSAT sample</button><button id="rand">Random 3-SAT (20 variables)</button><pre id="satOut"></pre></section>
+
+<section id="zero" data-t="Zero-sum"><h2>Zero-sum engine</h2><p class="muted">Dynamic programming over reachable sums. Time and memory grow with the number of distinct sums, up to 2ⁿ. This is pseudo-polynomial, not polynomial in input bit length.</p>
+<label>Integers<textarea id="ints" rows="4">8, -3, 14, -11, 5, 9</textarea></label><button id="solveZ">Find subset</button><pre id="zOut"></pre></section>
+
+<section id="lab" data-t="Lab"><h2>Algorithm lab and counterexample hunter</h2><p class="muted">Write a body for <code>solve(input)</code>. Zero-sum: input is an array of numbers; return an array of indices or null. SAT: input is {n, clauses}; return an array of n booleans or null. Run only code you trust.</p>
+<label>Experiment name<input id="name" value="Pairs only"></label>
+<label>Problem<select id="prob"><option value="zero">Zero-sum</option><option value="sat">SAT</option></select></label>
+<label>Candidate A<textarea id="codeA" rows="7"></textarea></label><label>Candidate B (optional)<textarea id="codeB" rows="5"></textarea></label>
+<div class="row"><label>Size n<input id="size" type="number" value="8" min="3" max="18"></label><label>Tests<input id="trials" type="number" value="100" min="1" max="1000"></label><label>Seed<input id="seed" type="number" value="1"></label></div>
+<button id="run">Run tests</button><button id="stop">Stop</button><pre id="labOut"></pre><h3>Saved counterexamples</h3><div id="ces"></div><button id="expC">Export counterexamples</button></section>
+
+<section id="complexity" data-t="Complexity"><h2>Complexity analyzer</h2><p>Theoretical growth (log scale)</p><label>Largest n: <output id="nOut">30</output><input id="nMax" type="range" min="5" max="60" value="30"></label><canvas id="theory"></canvas>
+<p>Measured zero-sum DP time, worst-case family (all positive powers of 2)</p><button id="bench">Measure</button><canvas id="emp"></canvas><pre id="bOut"></pre><p class="muted">Curves show growth rates, not running times. Finite measurements cannot prove an asymptotic bound.</p></section>
+
+<section id="proof" data-t="Notebook"><h2>Proof notebook</h2><p class="muted">Entries are your claims. Nothing here is checked for correctness.</p>
+<label>Type<select id="pType"><option>Conjecture</option><option>Definition</option><option>Lemma</option><option>Proof attempt</option></select></label><label>Title<input id="pTitle"></label><label>Statement or argument<textarea id="pBody" rows="5"></textarea></label><label>Assumptions<textarea id="pAssume" rows="2"></textarea></label><label>Unresolved gaps<textarea id="pGaps" rows="2"></textarea></label>
+<button id="pSave">Save entry</button><button id="pNew">New entry</button><button id="pExp">Export Markdown</button><div id="entries"></div></section>
+</main>
+<script src="algorithms.js"></script><script src="sat-solver.js"></script><script src="zero-sum.js"></script><script src="complexity.js"></script><script src="proof-notebook.js"></script><script src="app.js"></script></body></html>
